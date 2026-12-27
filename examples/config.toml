@@ -1,0 +1,35 @@
+# HiTechCloud customer MCP server for Codex (CLI, IDE extension and app share ~/.codex/config.toml).
+# Pick ONE of the two blocks below. Installing the `hitechcloud` plugin adds the server for you;
+# use this file when you only want the MCP connection, or need a personal access token.
+
+# 1. OAuth 2.1 (recommended). Codex discovers the authorization server from
+#    https://mcp.hitechcloud.vn/.well-known/oauth-protected-resource, then:
+#      codex mcp login hitechcloud            # add --no-browser on a remote machine
+#    You choose the scopes and lifetime on the HiTechCloud consent screen.
+[mcp_servers.hitechcloud]
+url = "https://mcp.hitechcloud.vn/mcp"
+# Optional: request only read scopes at sign-in.
+# scopes = ["services:read", "billing:read", "domains:read", "dns:read", "tickets:read", "account:read", "legal:read"]
+# Optional: ask before every tool call that is not read-only.
+# default_tools_approval_mode = "writes"
+
+# 2. Personal access token (CI, scripts, machines without a browser).
+#    Create it at my.hitechcloud.vn -> API & MCP, or in AI Hub -> MCP HiTechCloud của tôi,
+#    then export HITECHCLOUD_TOKEN=hbuat_... in the environment that starts Codex.
+# [mcp_servers.hitechcloud]
+# url = "https://mcp.hitechcloud.vn/mcp"
+# bearer_token_env_var = "HITECHCLOUD_TOKEN"
+
+# 3. Optional: HiTechCloud AI Hub model MCP server (models, chat, embeddings, balance).
+#    Key sk-... from AI Hub -> AI Gateway -> API keys.
+# [mcp_servers.hitechcloud-ai]
+# url = "https://ai-hub.hitechcloud.vn/gateway/mcp"
+# bearer_token_env_var = "HITECHCLOUD_AI_API_KEY"
+
+# 4. Optional: use HiTechCloud AI Hub as the model provider for Codex itself.
+# [model_providers.hitechcloud]
+# name = "HiTechCloud AI Hub"
+# base_url = "https://ai-hub.hitechcloud.vn/gateway/v1"
+# env_key = "HITECHCLOUD_AI_API_KEY"
+# wire_api = "responses"
+# Then: model_provider = "hitechcloud" and model = "<model id from GET /models>" at the top level.

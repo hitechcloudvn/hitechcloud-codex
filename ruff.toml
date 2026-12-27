@@ -1,0 +1,7 @@
+target-version = "py39"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+# Repository tooling: fixed https URLs, and subprocesses that start git or the Codex CLI under test.
+ignore = ["S310", "S603", "S607"]
