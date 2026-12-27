@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    name: Agent Plugins schema, OpenAI listing and marketplace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: python -m pip install --disable-pip-version-check jsonschema check-jsonschema ruff
+      - name: Official JSON Schemas (check-jsonschema)
+        run: |
+          check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/plugin.schema.json plugins/hitechcloud/plugin.json
+          check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/mcp.schema.json plugins/hitechcloud/mcp.json
+      - name: Plugin, listing and marketplace rules
+        run: python -I scripts/check_plugin.py
+      - name: Ruff
+        run: |
+          ruff check scripts
+          ruff format --check scripts
+
+  codex:
+    name: Real Codex CLI loads the plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Codex CLI
+        run: |
+          npm install -g @openai/codex
+          codex --version
+      - name: Add marketplace and install plugin
+        env:
+          HOME: ${{ runner.temp }}/codex-home
+        run: |
+          mkdir -p "$HOME"
+          codex plugin marketplace add "$GITHUB_WORKSPACE"
+          codex plugin marketplace list
+          codex plugin add hitechcloud@hitechcloud
+          codex plugin list | tee plugins.txt
+          grep -E '^hitechcloud@hitechcloud +installed, enabled' plugins.txt
+          codex mcp list | tee mcp.txt
+          grep -E '^hitechcloud +https://mcp\.hitechcloud\.vn/mcp' mcp.txt
+      - name: Codex sees the MCP server and every skill
+        env:
+          HOME: ${{ runner.temp }}/codex-home
+        run: python -I scripts/codex_smoke.py
+      - name: install.sh is idempotent and Codex accepts the result
+        env:
+          HOME: ${{ runner.temp }}/codex-home2
+          CODEX_HOME: ${{ runner.temp }}/codex-home2/.codex
+        run: |
+          mkdir -p "$CODEX_HOME"
+          printf '[features]\n' > "$CODEX_HOME/config.toml"
+          scripts/install.sh
+          scripts/install.sh --token-env HITECHCLOUD_TOKEN
+          scripts/install.sh --read-only
+          test "$(grep -c '^\[mcp_servers.hitechcloud\]' "$CODEX_HOME/config.toml")" = 1
+          grep -q '^\[features\]' "$CODEX_HOME/config.toml"
+          codex mcp get hitechcloud
+          scripts/install.sh --token-env HITECHCLOUD_TOKEN
+          codex mcp list | grep -E 'hitechcloud .*HITECHCLOUD_TOKEN'
+      - name: Live server answers 401 with OAuth metadata
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://mcp.hitechcloud.vn/mcp \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"ping"}')
+          test "$code" = 401
+          curl -sf https://mcp.hitechcloud.vn/.well-known/oauth-protected-resource | python -c \
+            "import json,sys; d=json.load(sys.stdin); assert d['authorization_servers']==['https://mcp.hitechcloud.vn'], d"
+
+  public-content:
+    name: Secret and public-content scan
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: HiTechCloud public-content rules
+        run: python -I scripts/scan_public.py
+
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "${archive}" "${base}/${archive}"
+          curl -sSfL -o checksums.txt "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "${archive}" gitleaks
+          rm "${archive}" checksums.txt
+
+      - name: gitleaks (history and working tree)
+        run: |
+          ./gitleaks git --no-banner --redact --verbose .
+          ./gitleaks dir --no-banner --redact --verbose .
+
+  skills:
+    name: Vendored skills match hitechcloud-skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Agent Skills reference validator
+        run: python -m pip install --disable-pip-version-check skills-ref
+      - name: Compare with the pinned upstream tag
+        run: python -I scripts/sync_skills.py --check
+      - name: Validate each skill
+        run: |
+          dest=$(python -c "import json; d=json.load(open('skills.lock'))['dest']; print(d if isinstance(d,str) else d[0])")
+          for dir in "$dest"/*/; do agentskills validate "$dir"; done

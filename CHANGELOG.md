@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-27
+
+### Added
+
+1. Repo marketplace `hitechcloud` (`.agents/plugins/marketplace.json`) with the plugin `hitechcloud`.
+2. Portable Agent Plugins package `plugins/hitechcloud`: `plugin.json` with the OpenAI listing
+   (`extensions["com.openai"].interface`), `mcp.json` for the customer MCP server
+   `https://mcp.hitechcloud.vn/mcp` (OAuth discovered from the server), icon and logo.
+3. Nine Agent Skills copied unchanged from hitechcloud-skills v0.1.1.
+4. `templates/AGENTS.md`, `examples/config.toml` (OAuth, personal access token, AI Hub model MCP and
+   model provider) and `scripts/install.sh` (idempotent `config.toml` update).
+5. CI: official Agent Plugins JSON Schemas, OpenAI listing rules, real Codex CLI install and
+   `codex app-server` smoke test, skills drift check, public-content scan and gitleaks.
+
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-codex/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/hitechcloudvn/hitechcloud-codex/releases/tag/v0.1.0

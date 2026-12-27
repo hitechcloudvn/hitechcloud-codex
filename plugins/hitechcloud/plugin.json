@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hitechcloud",
+  "version": "0.1.0",
+  "description": "Connect Codex to your HiTechCloud account through the customer MCP server (OAuth 2.1) and get Agent Skills for services, DNS, domains, billing, support tickets, the User API, AI Hub, the CLI and SDKs.",
+  "author": {
+    "name": "HiTechCloud Developers",
+    "url": "https://developers.hitechcloud.vn"
+  },
+  "homepage": "https://developers.hitechcloud.vn/ket-noi-mcp",
+  "repository": "https://github.com/hitechcloudvn/hitechcloud-codex",
+  "license": "MIT",
+  "keywords": ["hitechcloud", "mcp", "cloud", "dns", "domains", "billing", "vps", "vietnam"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HiTechCloud",
+        "shortDescription": "Cloud services, DNS, billing",
+        "longDescription": "Work on your own HiTechCloud account from Codex: list services and VPS, check and manage domains and DNS records, review invoices and support tickets, and call the HiTechCloud User API. Sign in with HiTechCloud ID and choose the permissions (scopes) and lifetime of the connection. Paid, destructive and secret-revealing actions always need your explicit confirmation. The plugin only sees the customer account you connect.",
+        "developerName": "HiTechCloud",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://hitechcloud.vn",
+        "supportURL": "https://support.hitechcloud.vn",
+        "privacyPolicyURL": "https://hitechcloud.vn/chinh-sach-bao-mat/",
+        "termsOfServiceURL": "https://hitechcloud.vn/dieu-khoan-su-dung/",
+        "defaultPrompt": [
+          "List my HiTechCloud services that are due this month.",
+          "Show the DNS records of my domain on HiTechCloud.",
+          "Which HiTechCloud invoices are unpaid?"
+        ],
+        "brandColor": "#0B5FD9",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

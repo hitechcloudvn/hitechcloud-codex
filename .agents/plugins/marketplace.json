@@ -1,0 +1,20 @@
+{
+  "name": "hitechcloud",
+  "interface": {
+    "displayName": "HiTechCloud"
+  },
+  "plugins": [
+    {
+      "name": "hitechcloud",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hitechcloud"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
