@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
+### Changed
+
+1. Skills re-vendored from hitechcloud-skills v0.1.2 (User API base URLs include `/api`).
+2. `scripts/scan_public.py` uses generic rules (no IPv4 literals, no internal or staff-only hosts)
+   instead of listing specific addresses.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
@@ -20,5 +28,6 @@ All notable changes to this project are documented here. The format follows
 5. CI: official Agent Plugins JSON Schemas, OpenAI listing rules, real Codex CLI install and
    `codex app-server` smoke test, skills drift check, public-content scan and gitleaks.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-codex/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-codex/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/hitechcloudvn/hitechcloud-codex/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/hitechcloudvn/hitechcloud-codex/releases/tag/v0.1.0
