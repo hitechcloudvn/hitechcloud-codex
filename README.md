@@ -8,7 +8,7 @@
 Official [Codex](https://developers.openai.com/codex) plugin and plugin marketplace for
 [HiTechCloud](https://hitechcloud.vn). It connects Codex (CLI, IDE extension and the ChatGPT desktop app)
 to **your own** HiTechCloud account through the customer MCP server and adds the official HiTechCloud
-Agent Skills: services and VPS, domains, DNS, invoices, support tickets, the User API, AI Hub, the CLI and
+Agent Skills: services and VPS, domains, DNS, invoices, support tickets, legal documents and the customer APIs of subscribed services (eContract, eInvoice, Helpdesk, Pay Connect, eKYC, PKI, Status Page, Email Hybrid), the User API, AI Hub, the CLI and
 SDKs.
 
 | Part | Path | What it is |
