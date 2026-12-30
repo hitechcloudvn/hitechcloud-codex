@@ -1,22 +1,27 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for OpenAI Codex: A Codex plugin and marketplace for working on your HiTechCloud account"></p>
 
 # HiTechCloud for OpenAI Codex
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Official [Codex](https://developers.openai.com/codex) plugin and plugin marketplace for
-[HiTechCloud](https://hitechcloud.vn). It connects Codex (CLI, IDE extension and the ChatGPT desktop app)
-to **your own** HiTechCloud account through the customer MCP server and adds the official HiTechCloud
-Agent Skills: services and VPS, domains, DNS, invoices, support tickets, legal documents and the customer APIs of subscribed services (eContract, eInvoice, Helpdesk, Pay Connect, eKYC, PKI, Status Page, Email Hybrid), the User API, AI Hub, the CLI and
-SDKs.
+The official [Codex](https://developers.openai.com/codex) plugin and marketplace of [HiTechCloud](https://hitechcloud.vn). It connects the Codex CLI, the IDE extension and the ChatGPT desktop app to **your own** account through the customer MCP server, and adds 52 Agent Skills for services, DNS, billing, tickets, legal documents, SDKs and the customer APIs of the services you subscribe to.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-codex-en.pptx), [PDF](docs/presentation/hitechcloud-codex-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the plugin adds to Codex: Repo marketplace; MCP server; 52 skills; AGENTS.md template; Safe installer; AI Hub examples"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Add the marketplace → Install the plugin → Log in → Give a task"></p>
+
+## What is in the repository
 
 | Part | Path | What it is |
 |---|---|---|
 | Marketplace `hitechcloud` | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) | Repo marketplace that lists the plugin |
 | Plugin `hitechcloud` | [`plugins/hitechcloud`](plugins/hitechcloud) | Portable [Agent Plugins](https://agent-plugins.org) package: `plugin.json`, `mcp.json`, `skills/`, `assets/` |
 | MCP server | [`plugins/hitechcloud/mcp.json`](plugins/hitechcloud/mcp.json) | `https://mcp.hitechcloud.vn/mcp`, Streamable HTTP, OAuth 2.1 + PKCE |
-| Skills | [`plugins/hitechcloud/skills`](plugins/hitechcloud/skills) | Nine skills copied unchanged from [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (pinned in [`skills.lock`](skills.lock)) |
+| Skills | [`plugins/hitechcloud/skills`](plugins/hitechcloud/skills) | 52 skills copied unchanged from [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (pinned in [`skills.lock`](skills.lock)) |
 | AGENTS.md template | [`templates/AGENTS.md`](templates/AGENTS.md) | Rules to paste into your project's `AGENTS.md` |
 | config.toml examples | [`examples/config.toml`](examples/config.toml) | MCP only (OAuth or token), AI Hub model MCP and model provider |
 | Installer | [`scripts/install.sh`](scripts/install.sh) | Adds the MCP server to `~/.codex/config.toml` (idempotent) |
@@ -134,6 +139,9 @@ The [AI Hub](https://ai-hub.hitechcloud.vn) gateway is OpenAI-compatible
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -I scripts/check_plugin.py          # Agent Plugins schemas + OpenAI listing + marketplace rules
 python -I scripts/sync_skills.py --check   # skills match hitechcloud-skills@<tag in skills.lock>
@@ -162,3 +170,7 @@ The ChatGPT directory package, which needs those fields, lives in
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
