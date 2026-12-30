@@ -1,21 +1,27 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho OpenAI Codex: Plugin và marketplace Codex để làm việc với tài khoản HiTechCloud"></p>
 
 # HiTechCloud cho OpenAI Codex
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Plugin và marketplace chính thức của [HiTechCloud](https://hitechcloud.vn) cho
-[Codex](https://developers.openai.com/codex). Plugin nối Codex (CLI, tiện ích IDE và ứng dụng ChatGPT trên
-máy tính) với **chính tài khoản** HiTechCloud của bạn qua MCP khách hàng, kèm bộ Agent Skills chính thức:
-dịch vụ và VPS, tên miền, DNS, hoá đơn, ticket hỗ trợ, User API, AI Hub, CLI và SDK.
+Plugin và marketplace [Codex](https://developers.openai.com/codex) chính thức của [HiTechCloud](https://hitechcloud.vn). Plugin nối Codex CLI, tiện ích IDE và ứng dụng ChatGPT trên máy tính với **chính tài khoản** của bạn qua MCP khách hàng, kèm 52 Agent Skill về dịch vụ, DNS, hoá đơn, ticket, văn bản pháp lý, SDK và API của các dịch vụ bạn đang dùng.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-codex-vi.pptx), [PDF](docs/presentation/hitechcloud-codex-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Plugin thêm gì cho Codex: Marketplace trong repo; Máy chủ MCP; 52 skill; Mẫu AGENTS.md; Trình cài an toàn; Ví dụ AI Hub"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Thêm marketplace → Cài plugin → Đăng nhập → Giao việc"></p>
+
+## Trong repo có gì
 
 | Thành phần | Đường dẫn | Nội dung |
 |---|---|---|
 | Marketplace `hitechcloud` | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) | Marketplace của repo, liệt kê plugin |
 | Plugin `hitechcloud` | [`plugins/hitechcloud`](plugins/hitechcloud) | Gói chuẩn [Agent Plugins](https://agent-plugins.org): `plugin.json`, `mcp.json`, `skills/`, `assets/` |
 | MCP | [`plugins/hitechcloud/mcp.json`](plugins/hitechcloud/mcp.json) | `https://mcp.hitechcloud.vn/mcp`, Streamable HTTP, OAuth 2.1 + PKCE |
-| Skill | [`plugins/hitechcloud/skills`](plugins/hitechcloud/skills) | 9 skill chép nguyên từ [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (ghim trong [`skills.lock`](skills.lock)) |
+| Skill | [`plugins/hitechcloud/skills`](plugins/hitechcloud/skills) | 52 skill chép nguyên từ [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (ghim trong [`skills.lock`](skills.lock)) |
 | Mẫu AGENTS.md | [`templates/AGENTS.md`](templates/AGENTS.md) | Quy tắc dán vào `AGENTS.md` của dự án |
 | Ví dụ config.toml | [`examples/config.toml`](examples/config.toml) | Chỉ MCP (OAuth hoặc token), MCP mô hình AI Hub, nhà cung cấp mô hình |
 | Script cài | [`scripts/install.sh`](scripts/install.sh) | Thêm MCP vào `~/.codex/config.toml` (chạy lại không trùng) |
@@ -129,6 +135,9 @@ riêng với token MCP.
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-codex/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -I scripts/check_plugin.py          # schema Agent Plugins + listing OpenAI + marketplace
 python -I scripts/sync_skills.py --check   # skill khớp hitechcloud-skills@<tag trong skills.lock>
@@ -155,3 +164,7 @@ các trường đó) nằm ở [hitechcloud-chatgpt](https://github.com/hitechcl
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
